@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="author" content="Gorata Maetso">
+    <meta name="description" content="Plan your next adventure with Travel Planner. Discover destinations, explore weather and compare currencies.">
+
+    <title>Home | Travel Planner</title>
+
+    <link rel="stylesheet" href="styles/travel.css">
+    <script src="scripts/travel.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="brand">
+                <img src="images/travel-logo.png" alt="Travel Planner logo">
+                <span id="title">Travel Planner</span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+       
+        <section class="hero">
+            <picture>
+                <source
+                    media="(min-width: 1200px)"
+                    srcset="images/travel-hero-large.webp">
+
+                <source
+                    media="(min-width: 680px)"
+                    srcset="images/travel-hero-medium.webp">
+
+                <img
+                    src="images/travel-hero-small.webp"
+                    alt="Beautiful travel destination">
+            </picture>
+
+            <div class="hero-content">
+                <h1>Plan Your Adventure With Ease</h1>
+                <p>Discover destinations, explore the world and make memories.</p>
+                <a href="#trip-search" class="hero-btn">Start Exploring</a>
+            </div>
+        </section>
+
+        <section class="search-section" id="trip-search">
+            <h2>Plan Your Trip</h2>
+            <p>Enter your destination and travel dates.</p>
+
+            <form id="search-form" class="search">
+
+                <div class="form-group">
+                    <label for="destination">Destination</label>
+                    <input
+                        type="text"
+                        id="destination"
+                        placeholder="e.g. Paris"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="departure">Departure Date</label>
+                    <input type="date" id="departure" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="return">Return Date</label>
+                    <input type="date" id="return" required>
+                </div>
+
+                <div class="search-buttons">
+                    <button type="submit" id="searchBtn">Search</button>
+                    <button type="button" id="saveTrip">Save Trip</button>
+                </div>
+            </form>
+
+            <p id="search-message" class="message" role="status"></p>
+        </section>
+
+       
+        <section class="results-section" id="weather-container">
+            <h2>Current Weather</h2>
+
+            <div id="weather" aria-live="polite">
+                <p>Search for a destination to see its weather.</p>
+            </div>
+        </section>
+
+       
+        <section class="results-section" id="country-container">
+            <h2>Destination Information</h2>
+
+            <div id="country-info" aria-live="polite">
+                <p>Search for a destination to see country information.</p>
+            </div>
+        </section>
+
+        
+        <section class="results-section" id="currency-container">
+            <h2>Currency Converter</h2>
+
+            <div class="currency-card">
+                <label for="amount">Amount in South African Rand (ZAR)</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    min="0"
+                    step="0.01"
+                    value="1000">
+
+                <button type="button" id="convertBtn">
+                    Convert Currency
+                </button>
+
+                <div id="currency-result" aria-live="polite">
+                    <p>Search for a destination to see its currency.</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="destinations-section">
+            <div class="section-heading">
+                <h2>Explore Popular Destinations</h2>
+                <p>Discover beautiful places around the world.</p>
+            </div>
+
+            <div class="destination-grid" id="destination-grid">
+                
+            </div>
+        </section>
+
+        
+        <section class="saved-section">
+            <h2>My Saved Trips</h2>
+
+            <div id="saved-trips">
+                <p>You have no saved trips yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="current-year"></span> Travel Planner. All rights reserved.</p>
+    </footer>
+</body>
+</html>
