@@ -7,6 +7,7 @@ const WEATHER_API_URL =
 
 const COUNTRIES_API_URL =
     "https://restcountries.com/v3.1";
+const COUNTRIES_API_KEY = "rc_live_5d18f0f58a1d4326aec3ad76109dc217"
 
 const CURRENCY_API_URL =
     "https://api.frankfurter.dev/v2";
@@ -45,6 +46,13 @@ function createElement(tag, text, className = "") {
 
     return element;
 }
+
+fetch(
+  'https://api.restcountries.com/ip/v1/135.23.185.84',
+  { headers: { 'Authorization': 'Bearer rc_live_5d18f0f58a1d4326aec3ad76109dc217' } }
+)
+  .then(function (response) { return response.json(); })
+  .then(function (data) { console.log(data); });
 
 async function fetchDestinations() {
     try {
@@ -232,8 +240,13 @@ async function getCountryInfo(countryCode) {
         createElement("p", "Loading country information...")
     );
 
-    const url =
-        `${COUNTRIES_API_URL}/alpha/${countryCode}?fields=name,capital,region,population,flags,currencies`;
+    const response = await fetch(
+    `${COUNTRIES_API_URL}/alpha/${countryCode}`
+    );
+
+    const data = await response.json();
+
+    const country = Array.isArray(data) ? data[0] : data;
 
     try {
 
@@ -256,8 +269,11 @@ async function getCountryInfo(countryCode) {
         card.className = "country-card";
 
         const flag = document.createElement("img");
+        const country = data[0];
 
-        flag.src = data.flags.png;
+        flag.src = country.flags.png;
+        heading.textContent = country.name.common;
+
         flag.alt = `Flag of ${data.name.common}`;
 
         const heading = createElement(
@@ -325,7 +341,8 @@ async function getExchangeRate(currencyCode) {
         }
 
         const url =
-            `${CURRENCY_API_URL}/rates?base=ZAR&quote=${currencyCode}`;
+         `https://api.frankfurter.app/latest?from=ZAR&to=${currencyCode}`;
+        
 
         const response = await fetch(url);
 
@@ -338,8 +355,10 @@ async function getExchangeRate(currencyCode) {
         if (!data.length) {
             throw new Error("No exchange rate was found.");
         }
+       
 
-        const rate = data[0].rate;
+        const rate = data.rates[currencyCode];
+        
 
         displayCurrency(rate, currencyCode);
 
@@ -630,6 +649,13 @@ document.getElementById("current-year").textContent =
 
 
 
-displayDestinations(destinations);
+async function init() {
+  await fetchDestinations();
+  displayDestinations(destinations);
+  loadSavedTrips();
+}
 
-loadSavedTrips();
+init();   
+//displayDestinations(destinations);
+
+//loadSavedTrips();
