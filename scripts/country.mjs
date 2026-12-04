@@ -1,32 +1,60 @@
+
 "use strict";
 
-import { COUNTRIES_API_URL } from "./config.mjs";
+import { COUNTRIES_API_URL, COUNTRIES_API_KEY } from "./config.mjs";
 import { createElement } from "./utils.mjs";
 
 export async function getCountryInfo(countryCode, countryDiv) {
+
     countryDiv.replaceChildren(
         createElement("p", "Loading country information...")
     );
 
+    const fields = [
+        "names.common",
+        "codes.alpha_2",
+        "flag.emoji",
+        "capitals",
+        "region",
+        "population",
+        "currencies"
+    ].join(",");
+
+    // REST Countries v5 endpoint
     const url =
-        `${COUNTRIES_API_URL}/alpha/${countryCode}` +
-        "?fields=name,flags,capital,region,population,currencies";
+        `${COUNTRIES_API_URL}/codes.alpha_2/${countryCode}` +
+        `?response_fields=${encodeURIComponent(fields)}`;
 
     try {
-        const response = await fetch(url);
+
+        const response = await fetch(url, {
+            headers: {
+                Authorization: `Bearer ${COUNTRIES_API_KEY}`
+            }
+        });
+
+        const payload = await response.json();
 
         if (!response.ok) {
-            throw new Error("Country information unavailable.");
+            throw new Error(
+                payload.errors?.[0]?.message ||
+                `Country information unavailable: ${response.status}`
+            );
         }
 
-        const data = await response.json();
-
-        const country = Array.isArray(data) ? data[0] : data;
+        // Get the country from the v5 response
+        const country = payload.data?.objects?.[0];
 
         if (!country) {
             throw new Error("Country not found.");
         }
 
+        const countryName =
+            country.names?.common || "Unknown Country";
+
+        const flag = country.flag?.emoji || "🌍";
+
+        // Get currency information
         const currencyCodes = Object.keys(
             country.currencies || {}
         );
@@ -36,23 +64,29 @@ export async function getCountryInfo(countryCode, countryDiv) {
         const currencyName =
             country.currencies?.[currencyCode]?.name || "Unknown";
 
+        // Get capital information
+        const capitalName =
+            country.capitals?.map(capital => capital.name).join(", ") ||
+            "N/A";
+
+        // Create country card
         const card = document.createElement("article");
         card.className = "country-card";
 
-        const flag = document.createElement("img");
-
-        flag.src = country.flags.png;
-        flag.alt = `Flag of ${country.name.common}`;
-        flag.loading = "lazy";
+        const flagElement = createElement(
+            "p",
+            flag,
+            "country-flag"
+        );
 
         const heading = createElement(
             "h3",
-            country.name.common
+            countryName
         );
 
         const capital = createElement(
             "p",
-            `Capital: ${country.capital?.join(", ") || "N/A"}`
+            `Capital: ${capitalName}`
         );
 
         const region = createElement(
@@ -62,9 +96,9 @@ export async function getCountryInfo(countryCode, countryDiv) {
 
         const population = createElement(
             "p",
-            `Population: ${Number(
-                country.population
-            ).toLocaleString()}`
+            `Population: ${
+                country.population?.toLocaleString() || "N/A"
+            }`
         );
 
         const currency = createElement(
@@ -73,7 +107,7 @@ export async function getCountryInfo(countryCode, countryDiv) {
         );
 
         card.append(
-            flag,
+            flagElement,
             heading,
             capital,
             region,
@@ -84,6 +118,7 @@ export async function getCountryInfo(countryCode, countryDiv) {
         countryDiv.replaceChildren(card);
 
     } catch (error) {
+
         countryDiv.replaceChildren(
             createElement("p", error.message, "error")
         );

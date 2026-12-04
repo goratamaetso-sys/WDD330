@@ -291,6 +291,128 @@ button:hover {
     text-align: center;
 }
 
+
+/* Flight Search Section */
+
+.flight-section {
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.flight-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.flight-eyebrow {
+  color: #0077b6;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.flight-header h2 {
+  color: #023047;
+  font-size: 2rem;
+  margin: 0.5rem 0;
+}
+
+.flight-header p {
+  color: #555555;
+}
+
+.flight-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.flight-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.flight-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.flight-field label {
+  color: #023047;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.flight-field input,
+.flight-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.85rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+  color: #333333;
+  background: #ffffff;
+}
+
+.flight-field input:focus,
+.flight-field select:focus {
+  outline: 2px solid #0077b6;
+  border-color: #0077b6;
+}
+
+.flight-search-btn {
+  align-self: center;
+  width: 100%;
+  max-width: 300px;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: #0077b6;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.flight-search-btn:hover {
+  background: #023e8a;
+}
+
+.flight-search-btn:focus-visible {
+  outline: 3px solid #ffb703;
+  outline-offset: 3px;
+}
+
+.flight-message {
+  text-align: center;
+  color: #0077b6;
+  font-size: 0.9rem;
+  min-height: 1rem;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .flight-section {
+    margin: 2rem 1rem;
+    padding: 1.5rem;
+  }
+
+  .flight-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+
 #weather,
 #country-info {
     max-width: 1100px;
@@ -514,6 +636,26 @@ footer {
 /* ==========================================
    MOBILE
 ========================================== */
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .flight-section {
+    padding: 1rem;
+  }
+
+  .flight-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .flight-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-search-btn {
+    max-width: none;
+  }
+}
 
 @media screen and (max-width: 600px) {
 

@@ -92,16 +92,6 @@
             <p id="search-message" class="message" role="status"></p>
         </section>
 
-       
-        <section class="results-section" id="weather-container">
-            <h2>Current Weather</h2>
-
-            <div id="weather" aria-live="polite">
-                <p>Search for a destination to see its weather.</p>
-            </div>
-        </section>
-
-       
         <section class="results-section" id="country-container">
             <h2>Destination Information</h2>
 
@@ -110,7 +100,101 @@
             </div>
         </section>
 
+        <section class="results-section" id="weather-container">
+            <h2>Current Weather</h2>
+
+            <div id="weather" aria-live="polite">
+                <p>Search for a destination to see its weather.</p>
+            </div>
+        </section>
+
         
+        <section class="flight-section" id="flight-search">
+            <div class="flight-header">
+                <p class="flight-eyebrow">EXPLORE THE WORLD</p>
+                <h2>Find Your Flight</h2>
+                <p>Search for flights to your next destination.</p>
+            </div>
+
+            <form id="flight-search-form" class="flight-form">
+                <div class="flight-form-grid">
+
+                <div class="flight-field">
+                    <label for="flight-from">From (Airport Code)</label>
+                    <input
+                    type="text"
+                    id="flight-from"
+                    name="from"
+                    placeholder="e.g. JNB"
+                    maxlength="3"
+                    pattern="[A-Za-z]{3}"
+                    required
+                    />
+                </div>
+
+                <div class="flight-field">
+                    <label for="flight-to">To (Airport Code)</label>
+                    <input
+                    type="text"
+                    id="flight-to"
+                    name="to"
+                    placeholder="e.g. CPT"
+                    maxlength="3"
+                    pattern="[A-Za-z]{3}"
+                    required
+                    />
+                </div>
+
+                <div class="flight-field">
+                    <label for="flight-departure">Departure Date</label>
+                    <input
+                    type="date"
+                    id="flight-departure"
+                    name="departure"
+                    required
+                    />
+                </div>
+
+                <div class="flight-field">
+                    <label for="flight-return">Return Date (Optional)</label>
+                    <input
+                    type="date"
+                    id="flight-return"
+                    name="return"
+                    />
+                </div>
+
+                <div class="flight-field">
+                    <label for="flight-passengers">Passengers</label>
+                    <select id="flight-passengers" name="passengers">
+                    <option value="1">1 Passenger</option>
+                    <option value="2" selected>2 Passengers</option>
+                    <option value="3">3 Passengers</option>
+                    <option value="4">4 Passengers</option>
+                    <option value="5">5 Passengers</option>
+                    <option value="6">6 Passengers</option>
+                    </select>
+                </div>
+
+                <div class="flight-field">
+                    <label for="flight-class">Travel Class</label>
+                    <select id="flight-class" name="travel-class">
+                    <option value="economy">Economy</option>
+                    <option value="premium economy">Premium Economy</option>
+                    <option value="business class">Business</option>
+                    <option value="first class">First Class</option>
+                    </select>
+                </div>
+
+                </div>
+
+                <button type="submit" class="flight-search-btn">
+                Search Flights
+                </button>
+
+                <p id="flight-message" class="flight-message" aria-live="polite"></p>
+            </form>
+        </section>
         <section class="results-section" id="currency-container">
             <h2>Currency Converter</h2>
 

@@ -7,6 +7,7 @@ import {
     findDestination
 } from "./destinations.mjs";
 
+import { initializeFlightSearch } from "./flights.mjs";
 import { getWeather } from "./weather.mjs";
 
 import { getCountryInfo } from "./country.mjs";
@@ -216,3 +217,4 @@ async function init() {
 }
 
 init();
+initializeFlightSearch();
