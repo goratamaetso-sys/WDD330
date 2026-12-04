@@ -1,0 +1,38 @@
+[
+    {
+        "name": "Paris",
+        "country": "France",
+        "countryCode": "FR",
+        "currency": "EUR",
+        "airport": "CDG",
+        "description": "Discover the Eiffel Tower, beautiful streets and romantic atmosphere.",
+        "image": "images/paris.webp"
+    },
+    {
+        "name": "Cape Town",
+        "country": "South Africa",
+        "countryCode": "ZA",
+        "currency": "ZAR",
+        "airport": "CPT",
+        "description": "Explore Table Mountain, beautiful beaches and breathtaking scenery.",
+        "image": "images/cape-town.webp"
+    },
+    {
+        "name": "Tokyo",
+        "country": "Japan",
+        "countryCode": "JP",
+        "currency": "JPY",
+        "airport": "HND",
+        "description": "Experience Japanese culture, modern technology and amazing food.",
+        "image": "images/tokyo.webp"
+    },
+    {
+        "name": "Dubai",
+        "country": "United Arab Emirates",
+        "countryCode": "AE",
+        "currency": "AED",
+        "airport": "DXB",
+        "description": "Enjoy luxury shopping, desert adventures and impressive architecture.",
+        "image": "images/dubai.webp"
+    }
+]

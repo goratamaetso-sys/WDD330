@@ -3,19 +3,25 @@
 import { createElement } from "./utils.mjs";
 
 export async function fetchDestinations() {
-    try {
-        const response = await fetch("./data/destinations.json");
+  try {
+      const response = await fetch(
+          `${import.meta.env.BASE_URL}data/destinations.json`
+      );
 
-        if (!response.ok) {
-            throw new Error("Failed to fetch destinations.");
-        }
+      if (!response.ok) {
+          throw new Error(
+              `Failed to fetch destinations: ${response.status}`
+          );
+      }
 
-        return await response.json();
+      const data = await response.json();
 
-    } catch (error) {
-        console.error("Error fetching destinations:", error);
-        return [];
-    }
+      return data;
+
+  } catch (error) {
+      console.error("Error fetching destinations:", error);
+      return [];
+  }
 }
 
 export function displayDestinations(
